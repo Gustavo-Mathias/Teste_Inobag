@@ -1,0 +1,9 @@
+{
+  "name": "dispenser-scripts",
+  "version": "1.0.0",
+  "description": "Scripts de suporte para o ambiente local de desenvolvimento do Dispenser",
+  "private": true,
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

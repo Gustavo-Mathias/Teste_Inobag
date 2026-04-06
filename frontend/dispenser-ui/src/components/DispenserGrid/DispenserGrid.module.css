@@ -1,0 +1,111 @@
+.container {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--brand-dark);
+  margin: 0 0 1rem;
+}
+
+.errorBanner {
+  background: rgba(229, 62, 62, 0.08);
+  border: 1px solid rgba(229, 62, 62, 0.25);
+  border-radius: 6px;
+  color: var(--danger);
+  font-size: 0.8125rem;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+/* ── Card ── */
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.25rem 1rem;
+  border-radius: 8px;
+  border: 2px solid var(--border);
+  background: var(--surface-raised);
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card.idle {
+  border-color: var(--border);
+}
+
+.card.loading {
+  border-color: var(--brand-blue);
+  background: rgba(12, 113, 195, 0.04);
+}
+
+.card.success {
+  border-color: var(--success);
+  background: rgba(56, 161, 105, 0.06);
+}
+
+.card.error {
+  border-color: var(--danger);
+  background: rgba(229, 62, 62, 0.06);
+}
+
+.positionLabel {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--brand-dark);
+  line-height: 1;
+}
+
+.stateLabel {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  min-height: 1em;
+}
+
+.card.loading .stateLabel { color: var(--brand-blue); }
+.card.success .stateLabel { color: var(--success); }
+.card.error   .stateLabel { color: var(--danger); }
+
+/* ── Button ── */
+.button {
+  margin-top: 0.25rem;
+  padding: 0.45rem 1.1rem;
+  border-radius: 6px;
+  border: none;
+  background: var(--brand-blue);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+  white-space: nowrap;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--accent-hover);
+  box-shadow: 0 2px 6px rgba(12, 113, 195, 0.25);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.card.success .button { background: var(--success); }
+.card.error   .button { background: var(--danger); }

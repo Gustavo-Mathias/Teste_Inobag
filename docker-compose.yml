@@ -1,0 +1,36 @@
+version: '3.9'
+
+services:
+
+  backend:
+    build:
+      context: ./backend/DispenserApi
+      dockerfile: Dockerfile
+    container_name: dispenser-api
+    ports:
+      - "5000:5000"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:5000
+      # Override CORS to allow the nginx frontend origin
+      Cors__AllowedOrigins__0: http://localhost
+    networks:
+      - dispenser-net
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend/dispenser-ui
+      dockerfile: Dockerfile
+    container_name: dispenser-ui
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - dispenser-net
+    restart: unless-stopped
+
+networks:
+  dispenser-net:
+    driver: bridge
